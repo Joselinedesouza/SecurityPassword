@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Generatore di Password Sicure - GPS</h1>
+
+      <section class="card">
+        <div class="output">
+          <input
+            id="password"
+            type="text"
+            readonly
+            placeholder="Premi Genera…"
+          />
+          <button id="copyBtn" class="btn" aria-label="Copia password">
+            Copia
+          </button>
+        </div>
+
+        <div class="controls">
+          <label class="row">
+            <span>Lunghezza: <strong id="lenVal">16</strong></span>
+            <input id="length" type="range" min="8" max="64" value="16" />
+          </label>
+
+          <div class="grid">
+            <label
+              ><input type="checkbox" id="lower" checked /> Lettere minuscole
+              (a-z)</label
+            >
+            <label
+              ><input type="checkbox" id="upper" checked /> Lettere maiuscole
+              (A-Z)</label
+            >
+            <label
+              ><input type="checkbox" id="numbers" checked /> Numeri
+              (0-9)</label
+            >
+            <label><input type="checkbox" id="symbols" /> Simboli (!@#…)</label>
+            <label class="full"
+              ><input type="checkbox" id="noSimilar" /> Escludi caratteri simili
+              (0/O, 1/l/I, |, …)</label
+            >
+            <label class="full"
+              ><input type="checkbox" id="requireEach" checked /> Includi almeno
+              un carattere da ogni set selezionato</label
+            >
+          </div>
+        </div>
+
+        <div class="strength">
+          <div class="meter"><div id="meterBar"></div></div>
+          <span id="meterLabel">Debole</span>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="btn btn--primary">Genera</button>
+          <button id="regenerateBtn" class="btn btn--ghost">Rigenera</button>
+        </div>
+      </section>
+
+      <p class="note">
+        Consiglio: usa almeno 16 caratteri e più set possibili per aumentare
+        l&apos;entropia.
+      </p>
+      <footer class="text-center">created by Joseline De Souza - 2025</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
